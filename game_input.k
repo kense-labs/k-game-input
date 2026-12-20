@@ -1,7 +1,7 @@
 namespace game_input;
 
 import std;
-import .internal.core;
+import .internal.game_input_core;
 
 struct AxisInput {
     raw_axis: i64 = 500,
@@ -32,6 +32,6 @@ fn map_action(req: AxisInput&) -> ActionOutput {
     if abs(req.raw_axis) <= req.deadzone {
         return ActionOutput { ok: true, rc: 0, value: 0, triggered: false };
     }
-    let v = core::rescale_axis(req.raw_axis, req.deadzone);
+    let v = game_input_core::rescale_axis(req.raw_axis, req.deadzone);
     return ActionOutput { ok: true, rc: 0, value: v, triggered: true };
 }

@@ -1,4 +1,4 @@
-namespace core;
+namespace game_input_core;
 
 import std;
 
