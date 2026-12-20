@@ -1,0 +1,8 @@
+{
+  "scope": "纯 K 玩家输入动作映射与摇杆死区滤波器，过滤死区噪声并将剩余行程重新映射至 [-1000,1000]。",
+  "domain": "原始轴值(-1200..1200)与死区阈值(-1..1000)共 24 组动作映射验证。",
+  "mutant": [
+    "    if abs(req.raw_axis) <= req.deadzone {",
+    "    if abs(req.raw_axis) < req.deadzone {"
+  ]
+}
