@@ -15,14 +15,14 @@ struct ActionOutput {
     triggered: bool = false,
 }
 
-fn input_diagnostic(rc: i64) -> const u8[:] {
+inline fn input_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "axis_out_of_range"; }
     if rc == 2 { return "invalid_deadzone"; }
     return "unknown_error";
 }
 
-fn map_action(req: AxisInput&) -> ActionOutput {
+inline fn map_action(req: AxisInput&) -> ActionOutput {
     if req.raw_axis < -1000 || req.raw_axis > 1000 {
         return ActionOutput { ok: false, rc: 1, .. };
     }
